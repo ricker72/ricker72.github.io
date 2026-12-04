@@ -1,1 +1,857 @@
-PLACEHOLDER
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ricker72 — Desarrollador full-stack especializado en OpenTibia, herramientas de IA, editores de mapas y automatización.">
+  <meta name="theme-color" content="#050505">
+  <title>Ricker72 · Portfolio & Proyectos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <style>
+    :root {
+      --bg: #050505;
+      --surface: rgba(18, 18, 18, 0.92);
+      --surface-hover: rgba(28, 28, 28, 0.95);
+      --border: rgba(212, 175, 55, 0.22);
+      --border-strong: rgba(212, 175, 55, 0.45);
+      --gold: #D4AF37;
+      --gold-light: #FFD700;
+      --gold-deep: #B8860B;
+      --text: #e8e8e8;
+      --text-muted: #9a9a9a;
+      --text-dim: #6b6b6b;
+      --radius: 20px;
+      --shadow: 0 12px 40px rgba(0,0,0,0.45);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    #particles-js {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .content { position: relative; z-index: 1; }
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 2rem;
+      background: rgba(5, 5, 5, 0.85);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-brand {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold-deep));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-decoration: none;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      transition: color 0.25s;
+    }
+
+    .nav-links a:hover { color: var(--gold-light); }
+
+    .nav-github {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.45rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--text) !important;
+      font-size: 0.85rem;
+      transition: all 0.25s;
+    }
+
+    .nav-github:hover {
+      border-color: var(--gold);
+      background: rgba(212, 175, 55, 0.08);
+      color: var(--gold-light) !important;
+    }
+
+    .hero {
+      min-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 6rem 1.5rem 4rem;
+      position: relative;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 1rem;
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.8rem;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.5px;
+    }
+
+    .hero-badge span {
+      width: 7px;
+      height: 7px;
+      background: #22c55e;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #22c55e;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(3.2rem, 9vw, 5.5rem);
+      font-weight: 700;
+      line-height: 1.1;
+      background: linear-gradient(135deg, #FFD700 0%, #DAA520 45%, #B8860B 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 30px rgba(255, 215, 0, 0.25));
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-subtitle {
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      max-width: 620px;
+      margin-bottom: 2rem;
+      line-height: 1.7;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.8rem;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold-deep));
+      color: #111;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: none;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: all 0.3s;
+      box-shadow: 0 4px 20px rgba(212, 175, 55, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(212, 175, 55, 0.45);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.8rem;
+      background: transparent;
+      color: var(--text);
+      font-weight: 500;
+      font-size: 0.95rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--gold);
+      background: rgba(212, 175, 55, 0.08);
+      color: var(--gold-light);
+    }
+
+    .tech-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+      max-width: 700px;
+    }
+
+    .tech-pill {
+      padding: 0.3rem 0.85rem;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 999px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      letter-spacing: 0.3px;
+    }
+
+    section {
+      padding: 5rem 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-header h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 2.4rem);
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.6rem;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .featured-card {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 24px;
+      padding: 2.5rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 2rem;
+      align-items: center;
+      box-shadow: var(--shadow), 0 0 60px rgba(212, 175, 55, 0.06);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 3rem;
+    }
+
+    .featured-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+    }
+
+    .featured-label {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+
+    .featured-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.8rem;
+      color: var(--gold-light);
+      margin-bottom: 0.6rem;
+    }
+
+    .featured-card p {
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+      max-width: 560px;
+    }
+
+    .featured-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.85rem;
+      color: var(--text-dim);
+    }
+
+    .featured-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .featured-badge {
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem 2rem;
+      text-align: center;
+      min-width: 140px;
+    }
+
+    .featured-badge .version {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+
+    .featured-badge .label {
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      margin-top: 0.25rem;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4), 0 0 30px rgba(212, 175, 55, 0.08);
+    }
+
+    .project-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.4rem;
+    }
+
+    .lang-badge {
+      display: inline-block;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-bottom: 0.8rem;
+      width: fit-content;
+    }
+
+    .project-card p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      line-height: 1.6;
+      flex-grow: 1;
+      margin-bottom: 1.1rem;
+    }
+
+    .stats {
+      display: flex;
+      gap: 1.2rem;
+      margin-bottom: 1.1rem;
+      font-size: 0.82rem;
+      color: var(--text-dim);
+    }
+
+    .stat {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-view {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--gold);
+      padding: 0.5rem 1.1rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s;
+      letter-spacing: 0.3px;
+    }
+
+    .btn-view:hover {
+      background: rgba(212, 175, 55, 0.12);
+      border-color: var(--gold);
+    }
+
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 0.5rem 1.1rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.25s;
+    }
+
+    .btn-link:hover {
+      border-color: var(--text-muted);
+      color: var(--text);
+    }
+
+    .readme-content {
+      display: none;
+      margin-top: 1.2rem;
+      padding: 1.2rem;
+      background: #0d1117;
+      border-radius: 12px;
+      border: 1px solid #21262d;
+      max-height: 380px;
+      overflow-y: auto;
+      font-size: 0.85rem;
+      color: #c9d1d9;
+      line-height: 1.55;
+    }
+
+    .readme-content.active {
+      display: block;
+      animation: fadeIn 0.35s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .readme-content a { color: #58a6ff; }
+    .readme-content h1, .readme-content h2, .readme-content h3 {
+      color: #f0f6fc;
+      margin: 0.9rem 0 0.4rem;
+      font-size: 1.05em;
+    }
+    .readme-content code {
+      background: #161b22;
+      padding: 0.15em 0.4em;
+      border-radius: 4px;
+      font-size: 0.9em;
+    }
+    .readme-content pre {
+      background: #161b22;
+      padding: 0.9rem;
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+    .readme-content img { max-width: 100%; border-radius: 6px; }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .about-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.8rem;
+    }
+
+    .about-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.15rem;
+      color: var(--gold-light);
+      margin-bottom: 0.8rem;
+    }
+
+    .about-card p, .about-card li {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .about-card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .about-card li::before {
+      content: '▹';
+      color: var(--gold);
+      margin-right: 0.6rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 3rem 1.5rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+
+    footer p {
+      color: var(--text-dim);
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    footer a:hover { text-decoration: underline; }
+
+    .loading-spinner {
+      width: 36px;
+      height: 36px;
+      border: 2px solid rgba(212, 175, 55, 0.15);
+      border-top-color: var(--gold-light);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      margin: 3rem auto;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0a0a0a; }
+    ::-webkit-scrollbar-thumb { background: var(--gold-deep); border-radius: 4px; }
+
+    @media (max-width: 768px) {
+      nav { padding: 0.8rem 1.2rem; }
+      .nav-links { gap: 1rem; }
+      .nav-links a:not(.nav-github) { display: none; }
+      .featured-card {
+        grid-template-columns: 1fr;
+        padding: 1.8rem;
+      }
+      .featured-badge { display: none; }
+      .about-grid { grid-template-columns: 1fr; }
+      .projects-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div id="particles-js"></div>
+
+  <div class="content">
+    <nav>
+      <a href="#home" class="nav-brand">Ricker72</a>
+      <div class="nav-links">
+        <a href="#projects">Proyectos</a>
+        <a href="#about">Sobre mí</a>
+        <a href="legacyx/">LegacyX</a>
+        <a href="https://github.com/ricker72" target="_blank" rel="noopener" class="nav-github">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </nav>
+
+    <section id="home" class="hero">
+      <div class="hero-badge" data-aos="fade-down">
+        <span></span>
+        Disponible para colaboraciones
+      </div>
+      <h1 data-aos="fade-up">Ricker72</h1>
+      <p class="hero-subtitle" data-aos="fade-up" data-aos-delay="100">
+        Desarrollador full-stack · Herramientas OpenTibia · IA local · Automatización.<br>
+        Creando editores, agentes inteligentes y soluciones prácticas.
+      </p>
+      <div class="hero-cta" data-aos="fade-up" data-aos-delay="200">
+        <a href="#projects" class="btn-primary">Ver proyectos</a>
+        <a href="https://github.com/ricker72" target="_blank" rel="noopener" class="btn-secondary">GitHub →</a>
+      </div>
+      <div class="tech-pills" data-aos="fade-up" data-aos-delay="300">
+        <span class="tech-pill">C# / .NET</span>
+        <span class="tech-pill">Python</span>
+        <span class="tech-pill">Kotlin</span>
+        <span class="tech-pill">JavaScript</span>
+        <span class="tech-pill">OpenTibia</span>
+        <span class="tech-pill">IA Local</span>
+        <span class="tech-pill">Android</span>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="section-header" data-aos="fade-up">
+        <h2>Proyectos</h2>
+        <p>Herramientas, editores y aplicaciones en desarrollo activo</p>
+      </div>
+
+      <div class="featured-card" data-aos="fade-up" id="legacyx-featured">
+        <div>
+          <div class="featured-label">Proyecto principal</div>
+          <h3>LegacyX Editor</h3>
+          <p>Editor de mapas OpenTibia que supera a RME. Paridad certificada + Ingame Simulation (OTClient) + God Mode, NPC Maker, Spell Creator y Live Collaboration. 100% C# / .NET 10 / Windows Forms. Tibia 10.98.</p>
+          <div class="featured-meta">
+            <span class="meta-item">🗺️ Sim+GOD</span>
+            <span class="meta-item">✅ RME Parity</span>
+            <span class="meta-item">C# · .NET 10</span>
+          </div>
+          <div class="featured-actions">
+            <a href="legacyx/" class="btn-primary">Página oficial</a>
+            <a href="https://github.com/ricker72/ricker72.github.io/releases" target="_blank" rel="noopener" class="btn-secondary">Releases</a>
+          </div>
+        </div>
+        <div class="featured-badge">
+          <div class="version">v1.9.8</div>
+          <div class="label">Última versión</div>
+        </div>
+      </div>
+
+      <div class="projects-grid" id="projectsContainer">
+        <div class="loading-spinner"></div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="section-header" data-aos="fade-up">
+        <h2>Sobre mí</h2>
+        <p>Reymundo · @Ricker en la comunidad OpenTibia</p>
+      </div>
+      <div class="about-grid" data-aos="fade-up">
+        <div class="about-card">
+          <h3>Qué hago</h3>
+          <ul>
+            <li>Editores de mapas y herramientas para OpenTibia</li>
+            <li>Agentes de IA locales (Ollama, MCP)</li>
+            <li>Apps Android y utilidades web</li>
+            <li>Automatización y scripts de servicio técnico</li>
+          </ul>
+        </div>
+        <div class="about-card">
+          <h3>Stack principal</h3>
+          <ul>
+            <li>C# / .NET 10 · Windows Forms · D3D11</li>
+            <li>Python · PySide6 · Agentes IA</li>
+            <li>Kotlin · Jetpack Compose</li>
+            <li>JavaScript · HTML/CSS · PowerShell</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>
+        © 2026 <a href="https://github.com/ricker72" target="_blank" rel="noopener">Ricker72</a>
+        · Hecho con código y café
+      </p>
+    </footer>
+  </div>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 700, once: true, offset: 40 });
+
+    particlesJS('particles-js', {
+      particles: {
+        number: { value: 55, density: { enable: true, value_area: 900 } },
+        color: { value: ["#D4AF37", "#B8860B", "#FFD700"] },
+        shape: { type: "circle" },
+        opacity: { value: 0.35, random: true },
+        size: { value: 2.5, random: true },
+        line_linked: { enable: true, distance: 130, color: "#D4AF37", opacity: 0.12, width: 1 },
+        move: { enable: true, speed: 0.9, direction: "none", random: true, out_mode: "out" }
+      },
+      interactivity: {
+        detect_on: "canvas",
+        events: { onhover: { enable: true, mode: "grab" }, resize: true },
+        modes: { grab: { distance: 140, line_linked: { opacity: 0.35 } } }
+      },
+      retina_detect: true
+    });
+
+    const repos = [
+      { name: "RME-Alpha-AI", fullName: "ricker72/RME-Alpha-AI" },
+      { name: "agente_rme", fullName: "ricker72/agente_rme" },
+      { name: "ClipVault", fullName: "ricker72/ClipVault" },
+      { name: "Npc-Maker", fullName: "ricker72/Npc-Maker" },
+      { name: "LegacyX-Editor", fullName: "ricker72/LegacyX-Editor" },
+      { name: "Szvideo", fullName: "ricker72/Szvideo" },
+      { name: "slidedownloader", fullName: "ricker72/slidedownloader" },
+      { name: "Epson-Adjustment-Program", fullName: "ricker72/Epson-Adjustment-Program" },
+      { name: "Naxed-Server-Revamp-15-", fullName: "ricker72/Naxed-Server-Revamp-15-" },
+      { name: "mirageBot", fullName: "ricker72/mirageBot" }
+    ];
+
+    const langColors = {
+      "TypeScript": "#3178c6", "JavaScript": "#f1e05a", "Python": "#3572A5",
+      "Lua": "#000080", "C++": "#f34b7d", "C#": "#178600", "Java": "#b07219",
+      "Kotlin": "#A97BFF", "PowerShell": "#012456", "HLSL": "#aace60",
+      "Smali": "#a4c639", "HTML": "#e34c26"
+    };
+
+    const container = document.getElementById('projectsContainer');
+
+    async function fetchRepoData(fullName) {
+      const res = await fetch(`https://api.github.com/repos/${fullName}`);
+      if (!res.ok) throw new Error('No disponible');
+      return res.json();
+    }
+
+    async function fetchReadme(fullName) {
+      try {
+        const res = await fetch(`https://api.github.com/repos/${fullName}/readme`);
+        if (!res.ok) return null;
+        const data = await res.json();
+        const binary = atob(data.content.replace(/\n/g, ''));
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+        return new TextDecoder('utf-8').decode(bytes);
+      } catch {
+        return null;
+      }
+    }
+
+    function createCard(data, readme) {
+      const card = document.createElement('div');
+      card.className = 'project-card';
+      card.setAttribute('data-aos', 'fade-up');
+
+      const lang = data.language || 'N/A';
+      const color = langColors[lang] || '#D4AF37';
+      const updated = new Date(data.updated_at).toLocaleDateString('es-MX', {
+        year: 'numeric', month: 'short', day: 'numeric'
+      });
+
+      card.innerHTML = `
+        <h3>${data.name}</h3>
+        <span class="lang-badge" style="background:${color}18;color:${color};border:1px solid ${color}44">${lang}</span>
+        <p>${data.description || 'Sin descripción pública.'}</p>
+        <div class="stats">
+          <span class="stat">★ ${data.stargazers_count}</span>
+          <span class="stat">⑂ ${data.forks_count}</span>
+          <span class="stat">${updated}</span>
+        </div>
+        <div class="card-actions">
+          <button class="btn-view toggle-readme">README</button>
+          <a href="${data.html_url}" target="_blank" rel="noopener" class="btn-link">Repo →</a>
+        </div>
+        <div class="readme-content"></div>
+      `;
+
+      const readmeDiv = card.querySelector('.readme-content');
+      if (readme) {
+        marked.setOptions({ gfm: true, breaks: true, headerIds: false, mangle: false });
+        readmeDiv.innerHTML = marked.parse(readme);
+      } else {
+        readmeDiv.innerHTML = '<p style="color:#ff9966">README no disponible.</p>';
+      }
+
+      const toggle = card.querySelector('.toggle-readme');
+      toggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        readmeDiv.classList.toggle('active');
+        toggle.textContent = readmeDiv.classList.contains('active') ? 'Ocultar' : 'README';
+      });
+
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('button') || e.target.closest('a')) return;
+        window.open(data.html_url, '_blank', 'noopener');
+      });
+
+      return card;
+    }
+
+    async function loadProjects() {
+      container.innerHTML = '';
+      const results = await Promise.allSettled(
+        repos.map(async (r) => {
+          const data = await fetchRepoData(r.fullName);
+          const readme = await fetchReadme(r.fullName);
+          return { data, readme };
+        })
+      );
+
+      results.forEach((result, i) => {
+        if (result.status === 'fulfilled') {
+          container.appendChild(createCard(result.value.data, result.value.readme));
+        } else {
+          const err = document.createElement('div');
+          err.className = 'project-card';
+          err.innerHTML = `<h3>${repos[i].name}</h3><p style="color:#ef4444">No se pudo cargar</p>`;
+          container.appendChild(err);
+        }
+      });
+      AOS.refresh();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadProjects();
+      const featured = document.getElementById('legacyx-featured');
+      if (featured) {
+        featured.addEventListener('click', (e) => {
+          if (e.target.closest('a')) return;
+          window.location.href = 'legacyx/';
+        });
+      }
+    });
+  </script>
+</body>
+</html>
